@@ -1,0 +1,25 @@
+{
+  "name": "kupu-kupu-menari-remotion",
+  "version": "1.1.0",
+  "description": "Video animasi lagu anak ceria Kupu-Kupu Menari Pagi Ini (16:9 & 9:16) menggunakan Remotion dan Node.js",
+  "scripts": {
+    "dev": "remotion studio",
+    "build:16x9": "remotion render KupuKupuMenari16x9 out/kupu-kupu-menari-16x9.mp4",
+    "build:9x16": "remotion render KupuKupuMenari9x16 out/kupu-kupu-menari-9x16.mp4",
+    "build:all": "npm run build:16x9 && npm run build:9x16",
+    "render:node": "node render.mjs"
+  },
+  "dependencies": {
+    "@remotion/bundler": "^4.0.0",
+    "@remotion/cli": "^4.0.0",
+    "@remotion/renderer": "^4.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.1",
+    "typescript": "^5.6.0"
+  }
+}
