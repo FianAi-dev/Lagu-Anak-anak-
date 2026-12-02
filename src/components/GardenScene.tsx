@@ -69,6 +69,64 @@ const Butterfly: React.FC<{
   );
 };
 
+const Waterfall: React.FC<{x: number; y: number; width: number; height: number}> = ({x, y, width, height}) => {
+  const frame = useCurrentFrame();
+  
+  return (
+    <g transform={`translate(${x}, ${y})`}>
+      <defs>
+        <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#AEEAFF" />
+          <stop offset="50%" stopColor="#6FD6FF" />
+          <stop offset="100%" stopColor="#4DA6FF" />
+        </linearGradient>
+      </defs>
+      
+      {/* Rocks behind */}
+      <path d={`M -40 ${height} L 0 0 L ${width} 0 L ${width + 40} ${height} Z`} fill="#4A4A4A" />
+      
+      {/* Main Stream */}
+      <path d={`M 0 0 L ${width} 0 L ${width + 20} ${height} L -20 ${height} Z`} fill="url(#waterGrad)" opacity="0.9" />
+      
+      {/* Animated Water Streaks */}
+      {Array.from({length: 12}).map((_, i) => {
+        const speed = 15 + (i % 3) * 5;
+        const offset = (frame * speed + i * 100) % height;
+        const xPos = (i / 11) * width;
+        return (
+          <rect
+            key={i}
+            x={xPos - 2}
+            y={offset}
+            width="4"
+            height="40"
+            fill="white"
+            opacity="0.6"
+            rx="2"
+          />
+        );
+      })}
+
+      {/* Mist/Splash at bottom */}
+      {Array.from({length: 10}).map((_, i) => {
+        const splashFrame = (frame + i * 10) % 30;
+        const scale = splashFrame / 30;
+        return (
+          <ellipse
+            key={i}
+            cx={(width / 2) + (Math.sin(i * 1.5) * width * 0.7)}
+            cy={height - 5}
+            rx={30 * scale + 10}
+            ry={15 * scale + 5}
+            fill="white"
+            opacity={1 - scale}
+          />
+        );
+      })}
+    </g>
+  );
+};
+
 export const GardenScene: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps, width, height} = useVideoConfig();
@@ -121,6 +179,26 @@ export const GardenScene: React.FC = () => {
           <circle cx="115" cy="22" r="44" />
           <rect x="-10" y="20" width="140" height="46" rx="23" />
         </g>
+
+        {/* Waterfall in the background */}
+        <Waterfall 
+          x={isPortrait ? width * 0.3 : width * 0.4} 
+          y={isPortrait ? 800 : 400} 
+          width={isPortrait ? 150 : 220} 
+          height={isPortrait ? 600 : 450} 
+        />
+
+        {/* Tebing Samping Air Terjun */}
+        <path d={isPortrait 
+          ? `M 0 1000 L 300 800 L 300 1400 L 0 1600 Z` 
+          : `M 0 600 L 750 400 L 750 900 L 0 1080 Z`} 
+          fill="#3D3D3D" 
+        />
+        <path d={isPortrait 
+          ? `M 1080 1000 L 780 800 L 780 1400 L 1080 1600 Z` 
+          : `M 1920 600 L 1170 400 L 1170 900 L 1920 1080 Z`} 
+          fill="#5C5C5C" 
+        />
 
         {/* Bukit hijau */}
         {isPortrait ? (
