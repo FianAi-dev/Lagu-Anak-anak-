@@ -137,7 +137,11 @@ export const GardenScene: React.FC = () => {
   const cloudWrap = width + 400;
   const cloud1X = ((t * 35) % cloudWrap) - 200;
   const cloud2X = ((t * 24 + width * 0.5) % cloudWrap) - 200;
-  const birdBob = Math.sin(t * 4) * 10;
+  const cloud3X = ((t * 42 + width * 0.25) % cloudWrap) - 200;
+  const cloud4X = ((t * 30 + width * 0.75) % cloudWrap) - 200;
+  
+  const birdBob1 = Math.sin(t * 4) * 10;
+  const birdBob2 = Math.sin(t * 3.5 + 2) * 12;
 
   return (
     <AbsoluteFill style={{background: 'linear-gradient(180deg, #6FD6FF 0%, #BBEBFF 62%, #FFF9D6 100%)'}}>
@@ -166,7 +170,7 @@ export const GardenScene: React.FC = () => {
           <path d="M -26 18 Q 0 42 26 18" stroke="#3B2F2F" strokeWidth="6" fill="none" strokeLinecap="round" />
         </g>
 
-        {/* Awan */}
+        {/* Awan-awan */}
         <g transform={`translate(${cloud1X}, ${isPortrait ? 310 : 160})`} fill="#FFFFFF" opacity="0.92">
           <circle cx="0" cy="20" r="46" />
           <circle cx="55" cy="5" r="58" />
@@ -179,25 +183,33 @@ export const GardenScene: React.FC = () => {
           <circle cx="115" cy="22" r="44" />
           <rect x="-10" y="20" width="140" height="46" rx="23" />
         </g>
+        <g transform={`translate(${cloud3X}, ${isPortrait ? 150 : 100}) scale(0.7)`} fill="#FFFFFF" opacity="0.85">
+          <circle cx="0" cy="20" r="46" />
+          <circle cx="55" cy="5" r="58" />
+          <circle cx="115" cy="22" r="44" />
+          <rect x="-10" y="20" width="140" height="46" rx="23" />
+        </g>
+        <g transform={`translate(${cloud4X}, ${isPortrait ? 600 : 320}) scale(0.9)`} fill="#FFFFFF" opacity="0.9">
+          <circle cx="0" cy="20" r="46" />
+          <circle cx="55" cy="5" r="58" />
+          <circle cx="115" cy="22" r="44" />
+          <rect x="-10" y="20" width="140" height="46" rx="23" />
+        </g>
 
-        {/* Waterfall in the background */}
+        {/* Pegunungan menyatu di latar belakang */}
+        <path 
+          d={isPortrait 
+            ? `M -100 1600 L 0 1000 L 300 800 L 540 900 L 780 800 L 1080 1000 L 1180 1600 Z` 
+            : `M -100 1080 L 0 600 L 750 400 L 960 550 L 1170 400 L 1920 600 L 2020 1080 Z`} 
+          fill="#4A4A4A" 
+        />
+
+        {/* Waterfall */}
         <Waterfall 
           x={isPortrait ? width * 0.3 : width * 0.4} 
           y={isPortrait ? 800 : 400} 
           width={isPortrait ? 150 : 220} 
           height={isPortrait ? 600 : 450} 
-        />
-
-        {/* Tebing Samping Air Terjun */}
-        <path d={isPortrait 
-          ? `M 0 1000 L 300 800 L 300 1400 L 0 1600 Z` 
-          : `M 0 600 L 750 400 L 750 900 L 0 1080 Z`} 
-          fill="#3D3D3D" 
-        />
-        <path d={isPortrait 
-          ? `M 1080 1000 L 780 800 L 780 1400 L 1080 1600 Z` 
-          : `M 1920 600 L 1170 400 L 1170 900 L 1920 1080 Z`} 
-          fill="#5C5C5C" 
         />
 
         {/* Bukit hijau */}
@@ -233,13 +245,20 @@ export const GardenScene: React.FC = () => {
           </>
         )}
 
-        {/* Burung kecil */}
-        <g transform={`translate(${isPortrait ? 210 : 340}, ${(isPortrait ? 650 : 390) + birdBob})`}>
+        {/* Burung-burung */}
+        <g transform={`translate(${isPortrait ? 210 : 340}, ${(isPortrait ? 650 : 390) + birdBob1})`}>
           <ellipse cx="0" cy="0" rx="38" ry="28" fill="#4DA6FF" />
           <circle cx="24" cy="-14" r="20" fill="#4DA6FF" />
           <polygon points="40,-14 60,-8 40,-2" fill="#FFB800" />
           <circle cx="30" cy="-18" r="4" fill="#1E1E1E" />
           <ellipse cx="-10" cy="4" rx="20" ry="12" fill="#80C1FF" />
+        </g>
+        <g transform={`translate(${isPortrait ? 800 : 1500}, ${(isPortrait ? 500 : 250) + birdBob2}) scale(0.8)`}>
+          <ellipse cx="0" cy="0" rx="38" ry="28" fill="#FF924C" />
+          <circle cx="24" cy="-14" r="20" fill="#FF924C" />
+          <polygon points="40,-14 60,-8 40,-2" fill="#FFB800" />
+          <circle cx="30" cy="-18" r="4" fill="#1E1E1E" />
+          <ellipse cx="-10" cy="4" rx="20" ry="12" fill="#FFB800" />
         </g>
 
         {/* Kupu-kupu menari */}
